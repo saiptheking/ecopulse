@@ -1,27 +1,3 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// OBITEACH: components/FeaturesGrid.tsx — THE "BENTO GRID" (LEGGO STRUCTURE)
-// ═══════════════════════════════════════════════════════════════════════════
-// A masonry/bento-style feature grid (the playful mixed-size card layout).
-// Teaching highlights:
-//
-//  1. THE SPREAD PATTERN — `<FeaturesGridItem {...feature} />` passes EVERY
-//     field of the feature object as a prop (name, emoji, size...). One line
-//     of props instead of ten. React idiom you'll use constantly.
-//
-//  2. CONFIG TABLES — `size` is "small"|"medium"|"large" and each maps to
-//     Tailwind classes:
-//       const gridFeatureSizeToClasses: Record<size, string> = {...}
-//     A Record<key, value> is a lookup table. This beats if/else chains —
-//     and animating later? You just edit the class strings.
-//
-//  3. COMPOSITION — GridFeature extends the Feature interface from
-//     Features.tsx (Omit<Feature, "icon"> = "all Feature fields except
-//     icon, plus these extra optional fields").
-//
-// ECO PULSE: keep — this IS the home-screen challenge grid aesthetic.
-// Feed it your challenges data later; the same card pattern (with
-// direction/size) renders cleanly.
-// ═══════════════════════════════════════════════════════════════════════════
 import React from "react";
 import {
   Card,
@@ -33,8 +9,6 @@ import { cn } from "../../client/utils"; // className combiner
 import { Feature } from "./Features";
 import { SectionTitle } from "./SectionTitle";
 
-// The shape of each grid card. Omit<Feature, "icon"> = Feature minus `icon`,
-// then extra fields (emoji, size...) are added back:
 export interface GridFeature extends Omit<Feature, "icon"> {
   icon?: React.ReactNode;
   emoji?: string;

@@ -20,12 +20,12 @@ export function Hero() {
       <div className="relative md:p-24 z-10 pointer-events-none">
         <div className="max-w-8xl mx-auto px-6 lg:px-8">
           <div className="lg:mb-18 mx-auto max-w-3xl text-center">
-            
-            {/* HEADLINE — swap for "Save the planet, one action at a time" */}
             <h1 className="text-foreground text-5xl font-bold sm:text-6xl">
               Welcome to{" "}
-              <TextHoverEffect text="EcoPulse" className="pointer-events-auto p-5" />
             </h1>
+            <AnimatedGradientText className="text-9xl font-bold sm:text-9xl from-green-700 via-green-500 to-green-400">
+                EcoPulse
+              </AnimatedGradientText>
             {/* SUBHEADLINE — swap for your one-sentence pitch */}
             <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-8">
               Save the planet, one {" "}
@@ -58,6 +58,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+
     </div>
   );
 }

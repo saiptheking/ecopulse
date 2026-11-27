@@ -1,19 +1,3 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// OBITEACH: components/Features.tsx — SIMPLER SIBLING OF FeaturesGrid
-// ═══════════════════════════════════════════════════════════════════════════
-// An OLDER, simpler features layout (2-column definition list <dl>).
-// FeaturesGrid is the fancier version used by LandingPage — this file's
-// main value is the `Feature` INTERFACE it exports (name, description,
-// icon, href), which FeaturesGrid extends. So even if you never render
-// <Features>, the interface is your contract for feature data.
-//
-// Also shows the <dl>/<dt>/<dd> semantic HTML pattern (description list:
-// term + definition pairs — great semantics for "feature name + blurb").
-//
-// ECO PULSE: not rendered on the current landing page — you can delete
-// this file, but keep the Feature interface if FeaturesGrid imports it
-// (it does — via Omit<Feature, "icon">).
-// ═══════════════════════════════════════════════════════════════════════════
 import { SectionTitle } from "./SectionTitle";
 
 export interface Feature {
