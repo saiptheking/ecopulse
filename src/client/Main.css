@@ -8,51 +8,42 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-current: currentColor;
-  --color-transparent: transparent;
-  --color-black-2: #010101;
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
+--color-background: hsl(var(--background));
+--color-foreground: hsl(var(--foreground));
 
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
+--color-card: hsl(var(--card));
+--color-card-foreground: hsl(var(--card-foreground));
+--color-card-accent: hsl(var(--card-accent));
+--color-card-accent-foreground: hsl(var(--card-accent-foreground));
+--color-card-subtle: hsl(var(--card-subtle));
+--color-card-subtle-foreground: hsl(var(--card-subtle-foreground));
 
-  --color-card-accent: hsl(var(--card-accent));
-  --color-card-accent-foreground: hsl(var(--card-accent-foreground));
+--color-popover: hsl(var(--popover));
+--color-popover-foreground: hsl(var(--popover-foreground));
 
-  --color-card-subtle: hsl(var(--card-subtle));
-  --color-card-subtle-foreground: hsl(var(--card-subtle-foreground));
+--color-primary: var(--primary);
+--color-primary-foreground: var(--primary-foreground);
 
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
+--color-secondary: hsl(var(--secondary));
+--color-secondary-foreground: hsl(var(--secondary-foreground));
+--color-secondary-muted: hsl(var(--secondary-muted));
+--color-secondary-muted-foreground: hsl(var(--secondary-muted-foreground));
 
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
+--color-muted: hsl(var(--muted));
+--color-muted-foreground: hsl(var(--muted-foreground));
+--color-accent: hsl(var(--accent));
+--color-accent-foreground: hsl(var(--accent-foreground));
 
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
+--color-destructive: hsl(var(--destructive));
+--color-destructive-foreground: hsl(var(--destructive-foreground));
+--color-success: hsl(var(--success));
+--color-success-foreground: hsl(var(--success-foreground));
+--color-warning: hsl(var(--warning));
+--color-warning-foreground: hsl(var(--warning-foreground));
 
-  --color-secondary-muted: hsl(var(--secondary-muted));
-  --color-secondary-muted-foreground: hsl(var(--secondary-muted-foreground));
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-success: hsl(var(--success));
-  --color-success-foreground: hsl(var(--success-foreground));
-
-  --color-warning: hsl(var(--warning));
-  --color-warning-foreground: hsl(var(--warning-foreground));
-
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
+--color-border: hsl(var(--border));
+--color-input: hsl(var(--input));
+--color-ring: hsl(var(--ring));
 
   --breakpoint-2xsm: 375px;
   --breakpoint-xsm: 425px;
@@ -273,8 +264,8 @@
   /* Text gradient utilities */
   background: linear-gradient(
     to right,
-    hsl(var(--secondary-muted)),
-    hsl(var(--secondary))
+    var(--secondary-muted),
+    var(--secondary)
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -284,8 +275,8 @@
 @utility text-gradient-primary-diagonal {
   background: linear-gradient(
     135deg,
-    hsl(var(--secondary-muted)),
-    hsl(var(--secondary))
+    var(--secondary-muted),
+    var(--secondary)
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -296,13 +287,13 @@
   /* Border gradient utilities */
   background: linear-gradient(
     to right,
-    hsl(var(--secondary-muted)),
-    hsl(var(--secondary))
+    var(--secondary-muted),
+    var(--secondary)
   );
   padding: 1px;
 
   & > * {
-    background: hsl(var(--background));
+    background: var(--background);
   }
 }
 
@@ -427,13 +418,21 @@
 }
 
 :root {
-  --brand: oklch(0.546 0.245 263);
-  --brand-from: oklch(0.546 0.245 263);
-  --brand-via: oklch(0.623 0.214 260);
-  --brand-to: oklch(0.685 0.169 237);}
+  --primary: oklch(0.43 0.11 160);
+  --primary-foreground: oklch(0.98 0.01 145);
+  --brand: oklch(0.43 0.11 160);
+  --brand-foreground: oklch(0.98 0.01 145);
+  --brand-from: oklch(0.38 0.10 158);
+  --brand-via: oklch(0.50 0.13 155);
+  --brand-to: oklch(0.56 0.12 165);
+}
 
 .dark {
-  --brand: oklch(0.623 0.214 260);
-  --brand-from: oklch(0.623 0.214 260);
-  --brand-via: oklch(0.707 0.165 255);
-  --brand-to: oklch(0.746 0.16 233);}
+  --primary: oklch(72.797% 0.18428 153.792);
+  --primary-foreground: oklch(0.96 0.01 145);
+  --brand: oklch(72.248% 0.18283 153.85);
+  --brand-foreground: oklch(0.96 0.01 145);
+  --brand-from: oklch(66.154% 0.16757 153.802);
+  --brand-via: oklch(68.169% 0.17034 154.222);
+  --brand-to: oklch(68.02% 0.21487 144.763);
+}

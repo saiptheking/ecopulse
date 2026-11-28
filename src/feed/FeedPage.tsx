@@ -205,11 +205,7 @@ function TaskCard({
           </Card3DItem>
           <Card3DItem depth={80}>
           <a href="/file-upload">
-          <RainbowButton className="mt-2 px-4 py-2 bg-primary text-primary-foreground rounded-md"   style={{
-    "--brand-from": "#19a74d",
-    "--brand-via": "#146733",
-    "--brand-to": "#114323",
-  } as React.CSSProperties}>
+          <RainbowButton className="mt-2 px-4 py-2 bg-primary text-primary-foreground rounded-md">
             Upload Photo
           </RainbowButton>
           </a>

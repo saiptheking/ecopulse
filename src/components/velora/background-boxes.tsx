@@ -44,7 +44,7 @@ export function BackgroundBoxes({
       Array.from({ length: r * c }, (_, i) => (
         <div
           key={i}
-          className="border-r border-b border-border transition-[background-color] duration-(--fade) ease-out hover:bg-(--tint) hover:duration-0"
+          className="transition-[background-color] duration-(--fade) ease-out hover:bg-(--tint) hover:duration-0"
         />
       )),
     [r, c]
@@ -58,7 +58,7 @@ export function BackgroundBoxes({
       {...props}
     >
       <div
-        className="absolute top-1/2 left-1/2 grid border-t border-l border-border"
+        className="absolute top-1/2 left-1/2 grid"
         style={
           {
             gridTemplateColumns: `repeat(${c}, ${cellSize}px)`,

@@ -1,37 +1,10 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// OBITEACH: NavBar/NavBar.tsx — THE TOP NAVIGATION BAR
-// ═══════════════════════════════════════════════════════════════════════════
-// THE FILE THAT TEACHES YOU THE MOST REACT IN ONE PLACE:
-//
-//   📥 PROPS      — NavBar RECEIVES navigationItems from its parent (App.tsx).
-//                   "Data flows DOWN." The parent decides the menu, NavBar
-//                   just renders it. This is why it works on every page.
-//   📦 STATE      — useState(false): "has the page been scrolled?" drives the
-//                   fancy shrink-into-a-pill effect. State = things that change.
-//   ⚡ EVENTS     — useEffect + scroll listener: react to window scrolling
-//                   (with throttling so it doesn't fire 100×/second).
-//   🔁 LISTS      — renderNavigationItems(...) uses .map() to turn the array
-//                   of {name, to} into <li><Link>…</li> items. THE pattern.
-//   🧩 COMPONENTS — composed: Announcement, NavLogo, UserDropdown,
-//                   DarkModeSwitcher, mobile Sheet menu. Big UI = small parts.
-//
-// OTHER THINGS YOU'LL MEET HERE:
-//   useAuth()          → logged-in user or null (re-renders automatically)
-//   useIsLandingPage() → custom hook from src/client/hooks
-//   useThrottle…       → shared util (../..shared/utils.ts)
-//   cn()               → conditional class merging (see utils.ts)
-//   Sheet/SheetContent → shadcn/ui drawer component (mobile menu slides in)
-//   target="_blank"    → external links open in a new tab
-//
-// ECO PULSE: keep the structure; change "Your SaaS" text, the logo, and the
-// navigation items (constants.ts). The scroll-shrink effect is a nice touch
-// for your branded navbar.
-// ═══════════════════════════════════════════════════════════════════════════
+
 import { LogIn, Menu } from "lucide-react";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Link as ReactRouterLink } from "react-router";
 import { useAuth } from "wasp/client/auth";
 import { Link as WaspRouterLink, routes } from "wasp/client/router";
+import { StatefulButton } from "../../../components/velora/stateful-button";
 import {
   Sheet,
   SheetContent,
@@ -154,27 +127,26 @@ function NavBarDesktopUserDropdown({ isScrolled }: { isScrolled: boolean }) {
         <DarkModeSwitcher />
       </ul>
       {isUserLoading ? null : !user ? (
+        <>
+        <WaspRouterLink to={routes.SignupRoute.to}>
+        <StatefulButton className="text-foreground bg-primary">
+            Sign Up
+          </StatefulButton> 
+          </WaspRouterLink>
         <WaspRouterLink
           to={routes.LoginRoute.to}
           className={cn(
-            "ml-3 font-semibold leading-6 transition-all duration-300",
             {
               "text-sm": !isScrolled,
               "text-xs": isScrolled,
             },
           )}
         >
-          <div className="text-foreground hover:text-primary flex items-center transition-colors duration-300 ease-in-out">
-            Log in{" "}
-            <LogIn
-              size={isScrolled ? "1rem" : "1.1rem"}
-              className={cn("transition-all duration-300", {
-                "ml-1 mt-[0.1rem]": !isScrolled,
-                "ml-1": isScrolled,
-              })}
-            />
-          </div>
+          <StatefulButton className="text-foreground [--surface:var(--color-muted)] border">
+            Log In
+          </StatefulButton>
         </WaspRouterLink>
+        </>
       ) : (
         <div className="ml-3">
           <UserDropdown user={user} />
@@ -286,7 +258,7 @@ function renderNavigationItems(
   });
 }
 
-function NavLogo({ isScrolled }: { isScrolled: boolean }) {
+export function NavLogo({ isScrolled }: { isScrolled: boolean }) {
   return (
     <img
       className={cn("rounded-md transition-all duration-500", {
